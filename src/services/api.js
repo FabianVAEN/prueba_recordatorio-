@@ -1,5 +1,5 @@
-// URL base de la API en AWS
-const API_BASE_URL = 'http://ec2-3-236-168-225.compute-1.amazonaws.com/api/v1';
+// URL base de la API - usando proxy de Vite
+const API_BASE_URL = '/api/v1';
 
 /**
  * Helper para manejar las respuestas del servidor
