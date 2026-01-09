@@ -1,14 +1,6 @@
 import { useState, useEffect } from 'react';
 
-/**
- * Componente ReminderForm
- * Formulario para crear y editar recordatorios
- * 
- * @param {Object} props
- * @param {Object|null} props.reminder - Recordatorio a editar (null para crear nuevo)
- * @param {Function} props.onSubmit - Callback cuando se envía el formulario
- * @param {Function} props.onCancel - Callback para cancelar la edición
- */
+
 function ReminderForm({ reminder, onSubmit, onCancel }) {
   // Estado del formulario - almacena todos los valores de los campos
   const [formData, setFormData] = useState({
@@ -25,13 +17,8 @@ function ReminderForm({ reminder, onSubmit, onCancel }) {
   // Estado para deshabilitar el botón mientras se envía
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  /**
-   * useEffect para prellenar el formulario cuando se está editando
-   * Se ejecuta cuando cambia 'reminder'
-   */
   useEffect(() => {
     if (reminder) {
-      // Si hay un recordatorio, llenar el formulario con sus datos
       setFormData({
         title: reminder.title || '',
         description: reminder.description || '',
@@ -42,20 +29,11 @@ function ReminderForm({ reminder, onSubmit, onCancel }) {
     }
   }, [reminder]);
 
-  /**
-   * Formatea una fecha ISO a formato datetime-local del input
-   * Ejemplo: "2024-01-15T10:30:00" -> "2024-01-15T10:30"
-   */
   function formatDateTimeForInput(dateString) {
     if (!dateString) return '';
-    // Tomar solo los primeros 16 caracteres (YYYY-MM-DDTHH:MM)
     return dateString.slice(0, 16);
   }
 
-  /**
-   * Maneja cambios en los campos del formulario
-   * Se ejecuta cada vez que el usuario escribe o selecciona algo
-   */
   function handleChange(e) {
     const { name, value } = e.target;
     
@@ -74,10 +52,8 @@ function ReminderForm({ reminder, onSubmit, onCancel }) {
     }
   }
 
-  /**
-   * Valida todos los campos del formulario
-   * Retorna true si todo es válido, false si hay errores
-   */
+  // Valida todos los campos del formulario
+
   function validate() {
     const newErrors = {};
     
@@ -104,9 +80,7 @@ function ReminderForm({ reminder, onSubmit, onCancel }) {
     return Object.keys(newErrors).length === 0;
   }
 
-  /**
-   * Maneja el envío del formulario
-   */
+  // Envío del formulario 
   async function handleSubmit(e) {
     e.preventDefault(); // Prevenir el comportamiento por defecto del form
     
@@ -118,14 +92,11 @@ function ReminderForm({ reminder, onSubmit, onCancel }) {
     setIsSubmitting(true);
 
     try {
-      // Preparar los datos para enviar
       const dataToSend = {
         ...formData,
-        // Asegurarse de que due_at esté en formato ISO completo
         due_at: formData.due_at ? new Date(formData.due_at).toISOString() : null
       };
 
-      // Llamar al callback onSubmit que viene desde App
       await onSubmit(dataToSend);
       
     } catch (error) {

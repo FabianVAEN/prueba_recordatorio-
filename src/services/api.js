@@ -1,19 +1,15 @@
 // URL base de la API - usando proxy de Vite
 const API_BASE_URL = '/api/v1';
 
-/**
- * Helper para manejar las respuestas del servidor
- */
+//Helper para manejar las respuestas del servidor
+
 const handleResponse = async (response) => {
   // Si la respuesta es 204 (No Content), no hay datos
   if (response.status === 204) {
     return { data: null };
   }
-
-  // Convertir a JSON
   const data = await response.json();
 
-  // Si hay error (4xx o 5xx)
   if (!response.ok) {
     throw {
       response: {
@@ -26,9 +22,8 @@ const handleResponse = async (response) => {
   return { data };
 };
 
-/**
- * Helper para hacer peticiones HTTP
- */
+// Helper para hacer peticiones HTTP
+
 const request = async (endpoint, options = {}) => {
   const url = `${API_BASE_URL}${endpoint}`;
   
@@ -58,29 +53,19 @@ const request = async (endpoint, options = {}) => {
   }
 };
 
-/**
- * Servicio de Recordatorios
- */
+//Servicio de Recordatorios
+
 export const reminderService = {
-  // Obtener todos
   getAll: () => request('/reminders'),
-  
-  // Obtener por ID
   getById: (id) => request(`/reminders/${id}`),
-  
-  // Crear nuevo
   create: (reminder) => request('/reminders', {
     method: 'POST',
     body: JSON.stringify(reminder)
   }),
-  
-  // Actualizar
   update: (id, reminder) => request(`/reminders/${id}`, {
     method: 'PUT',
     body: JSON.stringify(reminder)
   }),
-  
-  // Eliminar
   delete: (id) => request(`/reminders/${id}`, {
     method: 'DELETE'
   }),

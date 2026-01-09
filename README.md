@@ -19,7 +19,7 @@ npm --version
 
 ---
 
-## 🛠️ Instalación
+##  Instalación
 
 ### 1. Clonar el repositorio
 
@@ -53,11 +53,11 @@ npm run dev
 
 ---
 
-## 🏗️Arquitectura de Componentes
+## Arquitectura de Componentes
 
 La aplicación sigue el patrón de **componentes reutilizables** y **separación de responsabilidades**. A continuación se describe la estructura:
 
-### 📁 Estructura del Proyecto
+### Estructura del Proyecto
 ---
 
 ```

@@ -1,8 +1,4 @@
-/**
- * Componente LoadingSpinner
- * Muestra un indicador visual de carga mientras se procesan datos
- * No recibe props - es un componente presentacional puro
- */
+// Componente LoadingSpinner //
 function LoadingSpinner() {
   return (
     <div className="flex justify-center items-center min-h-[400px]">

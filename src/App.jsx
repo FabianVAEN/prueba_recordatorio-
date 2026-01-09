@@ -5,8 +5,7 @@ import Alert from './components/Alert';
 import LoadingSpinner from './components/LoadingSpinner';
 
 function App() {
-  // ==================== ESTADOS ====================
-  
+
   // Lista de recordatorios
   const [reminders, setReminders] = useState([]);
   
@@ -25,18 +24,13 @@ function App() {
   const [priorityFilter, setPriorityFilter] = useState('');
   const [hasActiveFilters, setHasActiveFilters] = useState(false);
 
-  // ==================== EFECTOS ====================
-  
-  /**
-   * Cargar recordatorios al montar el componente
-   */
+
   useEffect(() => {
     loadReminders();
   }, []);
 
-  /**
-   * Auto-ocultar alertas después de 5 segundos
-   */
+  //Auto-ocultar alertas después de 5 segundos
+
   useEffect(() => {
     if (alert.message) {
       const timer = setTimeout(() => {
@@ -46,11 +40,8 @@ function App() {
     }
   }, [alert]);
 
-  // ==================== FUNCIONES DE CARGA ====================
-  
-  /**
-   * Cargar todos los recordatorios desde la API
-   */
+  //Cargar todos los recordatorios desde la API
+
   async function loadReminders() {
     try {
       setLoading(true);
@@ -65,34 +56,24 @@ function App() {
     }
   }
 
-  // ==================== FUNCIONES DE MODAL ====================
-  
-  /**
-   * Abrir modal para crear nuevo recordatorio
-   */
+  // Abrir modal para crear nuevo recordatorio
+
   function handleCreate() {
     setModalState('create');
   }
 
-  /**
-   * Abrir modal para editar un recordatorio existente
-   */
+  // Abrir para editar un recordatorio existente/
   function handleEdit(reminder) {
     setModalState(reminder);
   }
 
-  /**
-   * Cerrar el modal
-   */
   function handleCloseModal() {
     setModalState(null);
   }
 
   // ==================== FUNCIONES CRUD ====================
   
-  /**
-   * Guardar recordatorio (crear o actualizar)
-   */
+  // Guardar o actualizar recortaroeios 
   async function handleSubmit(reminderData) {
     try {
       if (modalState === 'create') {
@@ -116,11 +97,10 @@ function App() {
     }
   }
 
-  /**
-   * Eliminar un recordatorio
-   */
+  //Eliminar un recordatorio
+
   async function handleDelete(id) {
-    // Confirmar antes de eliminar
+
     const confirmed = window.confirm('¿Estás seguro de que deseas eliminar este recordatorio?');
     
     if (!confirmed) return;
@@ -139,11 +119,7 @@ function App() {
     }
   }
 
-  // ==================== FUNCIONES DE FILTROS ====================
-  
-  /**
-   * Buscar por título
-   */
+  // Filtros: Por titulo 
   async function handleSearch(e) {
     e.preventDefault();
     
@@ -166,9 +142,8 @@ function App() {
     }
   }
 
-  /**
-   * Filtrar por estado
-   */
+  // Filtrar por estado
+
   async function handleStatusFilter(e) {
     const status = e.target.value;
     setStatusFilter(status);
@@ -191,9 +166,8 @@ function App() {
     }
   }
 
-  /**
-   * Filtrar por prioridad
-   */
+  // Filtrar por prioridad
+
   async function handlePriorityFilter(e) {
     const priority = e.target.value;
     setPriorityFilter(priority);
@@ -216,9 +190,8 @@ function App() {
     }
   }
 
-  /**
-   * Limpiar todos los filtros
-   */
+  // Limpiar todos los filtros
+
   function handleClearFilters() {
     setSearchTerm('');
     setStatusFilter('');
@@ -226,18 +199,15 @@ function App() {
     loadReminders();
   }
 
-  // ==================== FUNCIONES DE UTILIDAD ====================
-  
-  /**
-   * Mostrar alerta al usuario
-   */
+
+  // Mostrar alerta al usuario
+
   function showAlert(type, message) {
     setAlert({ type, message });
   }
 
-  /**
-   * Formatear fecha para mostrar
-   */
+  //Formatear fecha para mostrar
+
   function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleString('es-ES', {
@@ -249,9 +219,8 @@ function App() {
     });
   }
 
-  /**
-   * Obtener badge de estado temporal (vencido, próximo, normal)
-   */
+  //  Obtener badge de estado temporal (vencido, próximo, normal)
+
   function getTimeBadge(dueDate, status) {
     if (status !== 'PENDING') return null;
 
@@ -267,9 +236,8 @@ function App() {
     return <span className="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Normal</span>;
   }
 
-  /**
-   * Obtener estilos para badge de prioridad
-   */
+  //Obtener estilos para badge de prioridad
+
   function getPriorityBadge(priority) {
     const styles = {
       LOW: 'bg-blue-100 text-blue-800',
@@ -290,9 +258,8 @@ function App() {
     );
   }
 
-  /**
-   * Obtener estilos para badge de estado
-   */
+  // Obtener estilos para badge de estado
+
   function getStatusBadge(status) {
     const styles = {
       PENDING: 'bg-gray-100 text-gray-800',

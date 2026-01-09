@@ -1,14 +1,5 @@
-/**
- * Componente Alert
- * Muestra mensajes de feedback al usuario (éxito, error, advertencia, info)
- * 
- * @param {Object} props
- * @param {string} props.type - Tipo de alerta: 'success', 'error', 'warning', 'info'
- * @param {string} props.message - Mensaje a mostrar
- * @param {Function} props.onClose - Callback para cerrar la alerta
- */
 function Alert({ type, message, onClose }) {
-  // Si no hay mensaje, no renderizar nada
+
   if (!message) return null;
 
   // Definir colores según el tipo de alerta
